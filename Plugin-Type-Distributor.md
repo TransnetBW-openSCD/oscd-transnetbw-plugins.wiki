@@ -28,9 +28,9 @@ In the top-right corner you will find the **Select a bay** dropdown and the **Im
 
 Click the **Import SSD File** button in the top-right corner and select your SSD file. The plugin reads all available bay templates from it and makes them available in the **Bay Type** column on the right.
 
-<div align="center"><img src="type-distributor/first-select-bay.png" width="500" alt="Select a bay dropdown open with bay options and Import SSD File button"></div>
+<div align="center"><img src="type-distributor/import.png" width="500" alt="Select a bay dropdown and Import SSD File button in the toolbar"></div>
 
-> These are createed in the Type Designer
+> Bay templates are created with the Type Designer plugin.
 
 ---
 
