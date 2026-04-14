@@ -51,36 +51,69 @@ It is always possible to remove a single data object from the column — just un
 
 ### Adding a Logical Conditioner (LC)
 
-To add an LC, click on the **add button** next to the middle column. A modal dialog will open to configure the LC.
+To add an LC, click the **"Add a logical conditioner"** button in the Logical selector panel on the right side. Make sure the **Conditioner** tab is active.
 
-You can choose from different logical conditioners: **LCDP**, **LCIV**, **LCBO**, and **LCBI**. Based on the selection it is possible to connect a specific number of DOs with LPs or the other way around.
+![Logical selector — Conditioner tab with add button](io-center/add-lc-1.png)
 
-If there is no LNode Type for the LC type available, it will be automatically created. If you want to create the LNode type yourself, you can use the template plugin in OpenSCD.
+A modal dialog will open to configure the LC:
 
-Based on the number in the input field **"LC Number"**, multiple LCs will be created. After clicking the **"Add"** button, all LCs will be placed in the second column.
-
-You can delete or edit your LCs by clicking on them in the column. Please be aware that if you delete an LC element you will have to add it again.
-
-### Adding a Logical Port (LP)
-
-On the right side you can choose your LPs. Just like with data objects you can multi-select LPs by clicking on the checkbox. You will then see the selected LPs in the third column.
-
-If you want to add a new LP, click the **"Add LP"** button. A modal dialog will open to configure the LP:
+![Add logical conditioner dialog](io-center/add-lc-2-dialog.png)
 
 | Field | Description |
 |---|---|
-| **LP Type** | Choose from: `LPDI`, `LPDO`, `LPAI`, `LPAO` |
-| **LP Name** | Custom name, or leave empty for auto-generated name |
-| **LP Number** | Number of LPs to add at once |
-| **LP Description** | Optional description |
+| **Logical conditioner class** | Choose from: `LCBI`, `LCBO`, `LCDP`, `LCIV` |
+| **Prefix** | Optional prefix for the generated LC name |
+| **Desc** | Optional description |
+| **Number of Logical Conditioners to create** | How many LCs to add at once |
 
-After clicking the **"Add"** button the LP(s) will be added to the right sidebar.
+**Step 1 — Select a class:** Open the dropdown to pick a logical conditioner class. Available classes are **LCBI**, **LCBO**, and **LCDP** (and **LCIV** where present).
 
-You can delete or edit your LPs by clicking on them in the column.
+![LC class dropdown open](io-center/add-lc-3-dialog-lc-selection.png)
+
+**Step 2 — Missing LNodeType warning:** If the selected class has no matching LNodeType in the SCD file, a warning is shown. The type will be created automatically, or you can create it manually using the Template Plugin in OpenSCD.
+
+![Missing LCBO LNodeType warning](io-center/add-lc-4-dialog-missing-lcbo-type.png)
+
+**Step 3 — Set the number:** Adjust the number spinner to create multiple LCs in one step (e.g., enter `3` to add three LCs at once).
+
+![Set number of LCs to create](io-center/add-lc-5-dialog-set-number-of-lcs.png)
+
+After clicking **"Add"**, all new LCs appear in the **Logical Conditioners** column, and the Logical selector highlights the newly added entry with a check mark.
+
+![LC added — overview and selector](io-center/add-lc-6-overview-and-adding-it.png)
+
+You can remove an LC by clicking the **×** button on its card in the column. Please be aware that deleting an LC removes all its connections and it will need to be added again.
+
+### Adding a Logical Port (LP)
+
+On the right side, switch to the **Physical** tab in the Logical selector. Existing LPs from the SCD file are listed there, grouped by type (LPDO, LPDI, LPAI, LPAO). Use the **All / Linked / Unlinked** filter to narrow the list and the search bar to find a specific LP quickly. Click on an LP to add it to the **Logical Physicals** column.
+
+To add a new LP, click the **"Add a logical physical"** button.
+
+![Logical selector — Physical tab with add button and LP list](io-center/add-lp-1.png)
+
+A modal dialog opens where you can configure the new LP:
+
+![Add logical physical dialog](io-center/add-lp-2-dialog.png)
+
+| Field | Description |
+|---|---|
+| **Logical physical class** | Choose from: `LPDI`, `LPDO`, `LPAI`, `LPAO` |
+| **Prefix** | Optional prefix for the generated LP name |
+| **Desc** | Optional description |
+| **Number of Logical Physicals to create** | How many LPs to add at once |
+
+After clicking **"Add"**, the new LP(s) appear in the right sidebar and can be selected for placement in the connect area.
+
+You can remove an LP by clicking the **×** button on its card in the column.
 
 ### Start a New Linking / Assignment
 
-When all elements (or parts of them) have been added, you can draw a line from element to element to make the connection between them. Once every element is connected the assignment is finished.
+When all elements (DO, LC, LP) have been added to the connect area, draw a connection by clicking and dragging from the **output port** (right dot •) of one card to the **input port** (left dot •) of the next card. A green line indicates a successful connection.
 
-You will notice that a link icon is placed next to the LP name, and also next to the used data object. When hovering over the icon, it will show the names of the linked LPs or DOs.
+The example below shows a complete chain: **Loc** (Data Object) → **LCBI-1** (Logical Conditioner) → **LPDI-1** (Logical Physical).
+
+![Connected elements — create link](io-center/create-link.png)
+
+Once all elements are connected the assignment is finished. The Logical selector marks linked LPs with a **"Linked"** badge. You can switch to the **Linked** filter in the selector to see only connected LPs at a glance.
 
