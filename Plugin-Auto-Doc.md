@@ -10,6 +10,8 @@ Templates and all their content are saved inside the SCD file itself (under a `<
 
 When opening the Auto Doc plugin you will see the **Template Overview**, which lists all templates stored in the current SCD file.
 
+<div align="center"><img src="auto-doc/overview.png" width="800" alt="Auto Doc template overview listing templates with name, description, and last-edited date"></div>
+
 ### 1. Template Overview
 
 The overview table shows each template's **name**, **description**, and **last-edited date**. For every row you can:
@@ -49,6 +51,10 @@ Each block has **Move Up**, **Move Down**, **Duplicate**, and **Delete** control
 
 To export the finished template click the **PDF button** in the top-right corner. A menu lets you choose **Portrait** or **Landscape** orientation.
 
+<div align="center"><img src="auto-doc/when-having-a-template-open.png" width="800" alt="Template editor with a text block open and ADD ELEMENT toolbar at the bottom"></div>
+
+<div align="center"><img src="auto-doc/generate-document.png" width="200" alt="Generate Document dropdown with Portrait PDF and Landscape PDF options"></div>
+
 ---
 
 ## Block Types
@@ -73,6 +79,8 @@ Examples of valid placeholders:
 
 Click **Placeholder Help** for the full syntax guide.
 
+<div align="center"><img src="auto-doc/text-modul.png" width="800" alt="Text block editor with heading buttons and formatting toolbar"></div>
+
 ### 2. Image
 
 Upload any image file (PNG, JPG, SVG, etc.). Choose a display size:
@@ -84,6 +92,8 @@ Upload any image file (PNG, JPG, SVG, etc.). Choose a display size:
 | **Large** | Full-width — suitable for diagrams or screenshots |
 
 A thumbnail preview is shown in the editor. The image is stored as base64 data inside the SCD file.
+
+<div align="center"><img src="auto-doc/image-modul.png" width="800" alt="Image block with Browse button, image size dropdown, and uploaded image preview"></div>
 
 ### 3. Signal List
 
@@ -106,11 +116,17 @@ The signal list block automatically derives a table of IEC 61850 signal connecti
 
 Use the **Select All** checkbox to quickly include or exclude all signal types.
 
+<div align="center"><img src="auto-doc/signal-list.png" width="800" alt="Signal list block configuration with column selector and filter fields"></div>
+
+<div align="center"><img src="auto-doc/excel-output-signal-list.png" width="800" alt="Excel-style output of a signal list with IEC 61850 signal connection data"></div>
+
 ### 4. Table
 
 A static grid table. The number of columns (1–8) is chosen when the block is created. Rows are fixed at 2 (header + data row).
 
 Click any cell to edit its content. Cells support the same **XPath placeholders** as the Text block — use **Insert Placeholder** and **Placeholder Help** in the toolbar.
+
+<div align="center"><img src="auto-doc/table-modul.png" width="800" alt="Table block with placeholder and help buttons, showing a 4-column table with header and data row"></div>
 
 ### 5. Network Diagram
 
@@ -122,6 +138,8 @@ Embeds a read-only rendering of the **Network Explorer** diagram for the loaded 
 |---|---|
 | **All bays** | Renders every bay in the SCD |
 | **Bay selection** | Opens a dropdown — choose individual bays to include |
+
+<div align="center"><img src="auto-doc/network-modul.png" width="600" alt="Network diagram block showing bay selection and a rendered network diagram"></div>
 
 ### 6. Communication Diagram
 
@@ -139,6 +157,8 @@ Embeds a read-only rendering of the **Communication Explorer** diagram. Provides
 | **Target IED pattern** | Wildcard or XPath filter to match the receiving IED |
 
 Click **Add row** to add more rules, or the remove button to delete one. Click **IED Pattern Help** for the full pattern syntax.
+
+<div align="center"><img src="auto-doc/communication-modul.png" width="600" alt="Communication diagram block with bay selection, message type filter rows, display toggles, and rendered diagram"></div>
 
 **Display toggles:**
 
