@@ -5,26 +5,34 @@
 With the plugin IO Center you can map your physical inputs and outputs of your IED with logical nodes. It is based on the technical report IEC 61850-90-29.
 
 ## Overview — Main Interface
-
-![IO Center main interface](Screenshot%202026-04-14%20at%2010-59-00%20OpenSCD.png)
-
 When opening the IO Center you will see:
 
-### Selection of IED
+![IO Center main interface](io-center/main-overview.png)
+
+
+### 1. Selection of IED
 
 With the IED selection you can select for which IED you want to do the linking of the logical ports. After selecting the IED you will see the data structure of the IED and the available LPs in the SCD file.
+
+![IED selection dropdown](io-center/1-selection.png)
 
 ### Data Structure of IED
 
 Based on your selected IED, you see the data structure of it. Here you will choose the needed data object you want to link to a logical port. You can also use the search bar above to find the data object faster.
 
+![Data structure of IED](io-center/2-data-structure.png)
+
 ### Connect Area
 
 In the middle is the "connect area". It is divided into three columns. After adding data objects, a logical conditioner and logical ports you will see them here in the related column. You also connect the elements here.
 
+![Connect area](io-center/3-connect-area.png)
+
 ### Logical Physical Input/Output
 
 From the opened SCD file all available logical ports will be listed here. It is also possible to add new LPs if needed. With the filter pills you can sort your LPs into input or output, linked or unlinked LPs. You can also use the search bar above to find the LP you need faster.
+
+![Logical physical selector](io-center/4-logical-physical.png)
 
 ## Main Functions — Mapping / Assignment
 
@@ -34,11 +42,12 @@ To start linking your LPs with data objects or the other way around, the next se
 
 You can add a data object by simply clicking on the element in the left sidebar. When selecting a data object you will see it in the first column. You can see your current selection of a data object also in the sidebar — it is marked with a check icon. In the first column you also see the name of your selected data object and the related logical node and logical device.
 
-If you want to select a new data object, just select a new one in the sidebar:
-- Clicking on the **checkbox** adds the data object to your current selection.
-- Clicking on the **name** replaces the currently selected data object.
+![Adding DO](io-center/adding-do-1.png)
 
-It is always possible to delete a single data object from the column — just uncheck the icon in the sidebar or use the delete button when clicking on the element in the column.
+If you want to select a new data object, just select a new one in the sidebar:
+- Clicking on the data object adds it to your current selection.
+
+It is always possible to remove a single data object from the column — just uncheck the icon in the sidebar or use the delete button when clicking on the element in the column.
 
 ### Adding a Logical Conditioner (LC)
 
