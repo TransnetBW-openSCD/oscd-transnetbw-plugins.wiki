@@ -6,6 +6,8 @@ With the plugin IO Center you can map your physical inputs and outputs of your I
 
 ## Overview — Main Interface
 
+![IO Center main interface](Screenshot%202026-04-14%20at%2010-59-00%20OpenSCD.png)
+
 When opening the IO Center you will see:
 
 ### Selection of IED
