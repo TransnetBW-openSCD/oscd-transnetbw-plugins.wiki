@@ -57,7 +57,7 @@ To add an LC, click the **"Add a logical conditioner"** button in the Logical se
 
 A modal dialog will open to configure the LC:
 
-![Add logical conditioner dialog](io-center/add-lc-2-dialog.png)
+<img src="io-center/add-lc-2-dialog.png" width="420" alt="Add logical conditioner dialog">
 
 | Field | Description |
 |---|---|
@@ -79,7 +79,7 @@ A modal dialog will open to configure the LC:
 
 After clicking **"Add"**, all new LCs appear in the **Logical Conditioners** column, and the Logical selector highlights the newly added entry with a check mark.
 
-![LC added — overview and selector](io-center/add-lc-6-overview-and-adding-it.png)
+<img src="io-center/add-lc-6-overview-and-adding-it.png" width="620" alt="LC added — overview and selector">
 
 You can remove an LC by clicking the **×** button on its card in the column. Please be aware that deleting an LC removes all its connections and it will need to be added again.
 
@@ -87,13 +87,12 @@ You can remove an LC by clicking the **×** button on its card in the column. Pl
 
 On the right side, switch to the **Physical** tab in the Logical selector. Existing LPs from the SCD file are listed there, grouped by type (LPDO, LPDI, LPAI, LPAO). Use the **All / Linked / Unlinked** filter to narrow the list and the search bar to find a specific LP quickly. Click on an LP to add it to the **Logical Physicals** column.
 
-To add a new LP, click the **"Add a logical physical"** button.
+To add a new LP, click the **"Add a logical physical"** button. A modal dialog opens where you can configure the new LP:
 
-![Logical selector — Physical tab with add button and LP list](io-center/add-lp-1.png)
-
-A modal dialog opens where you can configure the new LP:
-
-![Add logical physical dialog](io-center/add-lp-2-dialog.png)
+<table><tr>
+<td><img src="io-center/add-lp-1.png" width="360" alt="Logical selector — Physical tab with add button and LP list"><br><em>Physical tab — LP list and add button</em></td>
+<td><img src="io-center/add-lp-2-dialog.png" width="360" alt="Add logical physical dialog"><br><em>Add logical physical dialog</em></td>
+</tr></table>
 
 | Field | Description |
 |---|---|
