@@ -10,7 +10,7 @@ When opening the IO Center you will see:
 ![IO Center main interface](io-center/main-overview.png)
 
 
-### 1. Selection of IED
+### Selection of IED
 
 With the IED selection you can select for which IED you want to do the linking of the logical ports. After selecting the IED you will see the data structure of the IED and the available LPs in the SCD file.
 
