@@ -16,7 +16,7 @@ In the engineering process the TypeDesigner is used when specifying a substation
 
 When opening the TypeDesigner you will see this interface after opening or creating an SCD file. Be aware that this is the only file format to work with TypeDesigner. It won't work with a SSD file.
 
-![Overview of the Type Designer interface](type-designer/overview.png)
+<div align="center"><img src="type-designer/overview.png" width="800" alt="Overview of the Type Designer interface"></div>
 
 The interface is divided into four columns: **Bay Types**, **Equipment Types**, **Function Types**, and **LN Types**. Each column has a search field at the top and an add control at the bottom.
 
@@ -28,11 +28,11 @@ Each column shows the types already present in the open SCD file. Be aware that 
 
 Types are identified by a filled diamond symbol (♦). After adding a specific type you will see it in the related column. You can duplicate or delete a type by clicking the three-dot **"more"** icon on the right side of the item.
 
-![Type symbol and more menu](type-designer/type-more.png)
+<div align="center"><img src="type-designer/type-more.png" width="400" alt="Type item with more menu showing Duplicate and Delete options"></div>
 
 When a type is first created it will be *empty*, meaning it has no child elements underneath it. Child elements can be added by dragging types from other columns into it. This is explained in more detail in the [Types](#types) section.
 
-![Empty vs. filled bay type](type-designer/empty-filled-bay-type.png)
+<div align="center"><img src="type-designer/empty-filled-bay-type.png" width="600" alt="Empty bay type (Bay_1) vs filled bay type (Bay_2) with references"></div>
 
 ### 3. Add new Types
 
@@ -44,13 +44,13 @@ Type References are created when types are dragged into a related column. A type
 
 Type references are identified by a hollow diamond symbol (◇).
 
-![Reference symbol example](type-designer/reference-symbole-example.png)
+<img src="type-designer/reference-symbole-example.png" width="60" alt="Hollow diamond reference symbol">
 
 ### 5. Sidebar
 
 Clicking on a type opens the sidebar. Here you can edit the name, add a description, and perform further configuration depending on the type.
 
-![Sidebar showing edit panel for a function type](type-designer/sidebar.png)
+<div align="center"><img src="type-designer/sidebar.png" width="500" alt="Sidebar showing edit panel for a function type"></div>
 
 ---
 
@@ -62,23 +62,23 @@ If you add a bay type it will initially be empty. You can drag and drop equipmen
 
 Bay types cannot be dragged into other columns.
 
-![Bay types column with expanded bay showing references](type-designer/bay-types.png)
+<div align="center"><img src="type-designer/bay-types.png" width="280" alt="Bay Types column with expanded bay showing child references"></div>
 
 ### 2. Equipment Types
 
 When adding an equipment type you first choose whether it should be a **General Equipment (GenEq)** or **Conducting Equipment (CondEq)** type.
 
-![Choosing between GenEq and CondEq](type-designer/choosing-general-equipment.png)
+<div align="center"><img src="type-designer/choosing-general-equipment.png" width="300" alt="Dropdown to choose between GenEq and CondEq"></div>
 
 After selecting the category, choose the specific equipment kind from the dropdown list.
 
 - **GenEq** examples: Filters, Valves, Auxiliary Power Network
 
-  ![Select general equipment type](type-designer/select-general-equipment-type.png)
+  <div align="center"><img src="type-designer/select-general-equipment-type.png" width="300" alt="GenEq dropdown showing Filters, Valves, Auxiliary Power Network"></div>
 
 - **CondEq** examples: Circuit Breaker, Disconnector or Earth Switch, Current Transformer, Voltage Transformer, Neutral Resistor, and many more
 
-  ![Select conducting equipment type](type-designer/select-conducting-equipment-type.png)
+  <div align="center"><img src="type-designer/select-conducting-equipment-type.png" width="280" alt="CondEq dropdown listing Circuit Breaker, Disconnector, Transformers and more"></div>
 
 In the sidebar you can change the name, add a description, and see the UUID.
 
@@ -94,7 +94,7 @@ Function types can be dragged into equipment types or bay types.
 
 > **Note:** If you drag a function type into an equipment type, it will be tagged as an equipment function (**EQ**), indicating it is bound to that equipment context.
 
-![Function dragged into equipment type receives EQ tag](type-designer/consider-function-will-be-eq-function.png)
+<div align="center"><img src="type-designer/consider-function-will-be-eq-function.png" width="600" alt="Function reference inside an equipment type receives EQ badge"></div>
 
 ### 4. LNode Type
 
@@ -108,11 +108,11 @@ LNode types can only be dragged into function types.
 
 You can import bay types, equipment types, function types, and LNode types from a local SSD file. Click **IMPORT MENU** in the top-right toolbar and then click **Load from local** to open a file picker.
 
-![Import menu with Load from local button](type-designer/import-a-local-file.png)
+<div align="center"><img src="type-designer/import-a-local-file.png" width="420" alt="Import menu toolbar with Load from local button"></div>
 
 After selecting a SSD file, the import view opens. The header shows the name of the currently selected import file. Each column now displays the types found in that file above a divider, and your current types below it.
 
-![View of imported types ready to be selected](type-designer/view-of-the-imported-types.png)
+<div align="center"><img src="type-designer/view-of-the-imported-types.png" width="800" alt="All four columns showing importable types above current types"></div>
 
 You can filter the import view using the **All / Add / Update** tabs:
 - **All** — shows every type from the import file.
@@ -121,6 +121,6 @@ You can filter the import view using the **All / Add / Update** tabs:
 
 To import a single type, click the download icon (⊙) next to it.
 
-![Import specific symbol (download icon)](type-designer/import-specific-symbold.png)
+<img src="type-designer/import-specific-symbold.png" width="60" alt="Download icon to import a single type">
 
 To import all types in a column at once, click the **Import and update all** button at the bottom of the import section in that column.
