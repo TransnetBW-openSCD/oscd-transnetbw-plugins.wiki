@@ -2,7 +2,7 @@
 
 ## When do I need "TypeDesigner" and what can I do?
 
-The goal of TypeDesigner is to create templates — so-called types — of bays, functions, general and conducting equipment. LNode types can be created for import. You can create them in the template plugin in OpenSCD.
+The goal of TypeDesigner is to create templates — so-called types — of bays, functions, general and conducting equipment. LNode types can be imported. You can work with types in the TypeDesigner plugin in OpenSCD.
 
 These types can be used when creating and planning a new substation.
 
@@ -16,29 +16,41 @@ In the engineering process the TypeDesigner is used when specifying a substation
 
 When opening the TypeDesigner you will see this interface after opening or creating an SCD file. Be aware that this is the only file format to work with TypeDesigner. It won't work with a SSD file.
 
+![Overview of the Type Designer interface](type-designer/overview.png)
+
+The interface is divided into four columns: **Bay Types**, **Equipment Types**, **Function Types**, and **LN Types**. Each column has a search field at the top and an add control at the bottom.
+
 ### 1. Columns of types
 
-To see your types there is a column where you see your already created types. You can navigate between bays, equipment, functions and LNode types. Be aware that not every type can be dragged into each column. For more information see chapters [Types](#types) and [Type References](#4-type-reference).
+Each column shows the types already present in the open SCD file. Be aware that not every type can be dragged into each column. For more information see chapters [Types](#types) and [Type References](#4-type-reference).
 
 ### 2. Type
 
-Types can be identified by the symbol **⊕**. After adding a specific type you will see it in the related column. You can duplicate and delete by clicking the "more" icon.
+Types are identified by a filled diamond symbol (♦). After adding a specific type you will see it in the related column. You can duplicate or delete a type by clicking the three-dot **"more"** icon on the right side of the item.
 
-When creating a new type it will be first *empty*, meaning it has no child elements underneath it. If you drag types from the other columns you can fill it. This will be explained in more detail later.
+![Type symbol and more menu](type-designer/type-more.png)
+
+When a type is first created it will be *empty*, meaning it has no child elements underneath it. Child elements can be added by dragging types from other columns into it. This is explained in more detail in the [Types](#types) section.
+
+![Empty vs. filled bay type](type-designer/empty-filled-bay-type.png)
 
 ### 3. Add new Types
 
-By clicking **+** at the bottom of the column you can add new types or export Function/LNode types. The import via **+** is explained further in the [Import section](#import-function-types-and-lnode-types).
+By filling in the name field at the bottom of a column and clicking **Add**, you can create new types. Newly created types have no children.
 
 ### 4. Type Reference
 
-Type References are created when types are dragged into a related column. It means that it is still connected to the original type. If you change something in the referenced type, the original type and all references get automatically updated. You can create type references as many times as you want. Keep in mind that if the type already has other type references underneath it, you will have the same structure in the type reference.
+Type References are created when types are dragged into a related column. A type reference is still connected to the original type — if you change something in the original type, all references are automatically updated. You can create as many type references as you want. Keep in mind that any child elements already present on the referenced type will appear in the reference as well.
 
-Type references can be identified by the **↗** symbol.
+Type references are identified by a hollow diamond symbol (◇).
+
+![Reference symbol example](type-designer/reference-symbole-example.png)
 
 ### 5. Sidebar
 
-When clicking on a type, the sidebar will open. Here you can change the name or add a description, and do further configuration for the specific types.
+Clicking on a type opens the sidebar. Here you can edit the name, add a description, and perform further configuration depending on the type.
+
+![Sidebar showing edit panel for a function type](type-designer/sidebar.png)
 
 ---
 
@@ -46,27 +58,47 @@ When clicking on a type, the sidebar will open. Here you can change the name or 
 
 ### 1. Bay Types
 
-If you add a bay type, it will be first empty. You can drag and drop general or conducting equipment and function types into the bay type columns. After dropping into the bay type, to see if it is a general or conducting equipment, the info icon will appear. In the sidebar you can change the bay type's name and add a description.
+If you add a bay type it will initially be empty. You can drag and drop equipment types and function types into a bay type. After dropping a type into a bay, a badge indicates whether it is a general or conducting equipment reference. In the sidebar you can change the bay type's name and add a description.
 
-Bay types cannot be dragged anywhere.
+Bay types cannot be dragged into other columns.
+
+![Bay types column with expanded bay showing references](type-designer/bay-types.png)
 
 ### 2. Equipment Types
 
-When adding an equipment type you first have to choose if it should be a general or conducting type. Then you can choose what kind of general or conducting equipment you want. In the sidebar you can change the name, add a description, and see the UUID.
+When adding an equipment type you first choose whether it should be a **General Equipment (GenEq)** or **Conducting Equipment (CondEq)** type.
 
-The equipment type can only be dragged into the bay type.
+![Choosing between GenEq and CondEq](type-designer/choosing-general-equipment.png)
+
+After selecting the category, choose the specific equipment kind from the dropdown list.
+
+- **GenEq** examples: Filters, Valves, Auxiliary Power Network
+
+  ![Select general equipment type](type-designer/select-general-equipment-type.png)
+
+- **CondEq** examples: Circuit Breaker, Disconnector or Earth Switch, Current Transformer, Voltage Transformer, Neutral Resistor, and many more
+
+  ![Select conducting equipment type](type-designer/select-conducting-equipment-type.png)
+
+In the sidebar you can change the name, add a description, and see the UUID.
+
+Equipment types can only be dragged into bay types.
 
 ### 3. Function Types
 
-Function Types can be created in two ways. The first way is to import functions from an xsd file. The second way is to create a new function via the add button. The import will be explained later.
+Function types can be created in two ways:
+1. By importing functions from a SSD file (see [Import](#import-function-types-and-lnode-types)).
+2. By typing a name into the input field at the bottom and clicking **Add**.
 
-You can drag functions into equipment types or bay types.
+Function types can be dragged into equipment types or bay types.
 
-> **Note:** If you drag a function into an equipment type it will be an ivy function.
+> **Note:** If you drag a function type into an equipment type, it will be tagged as an equipment function (**EQ**), indicating it is bound to that equipment context.
+
+![Function dragged into equipment type receives EQ tag](type-designer/consider-function-will-be-eq-function.png)
 
 ### 4. LNode Type
 
-LNode types are the only elements which can be created in the TypeDesigner. You can only add logical nodes by importing an xsd file. This will be explained later in the [Import section](#import-function-types-and-lnode-types). LNode types can only be created if you use the template plugin in OpenSCD.
+LNode types are imported from a SSD file rather than created manually within TypeDesigner. This is explained in the [Import section](#import-function-types-and-lnode-types). LNode types can only be created if you use the template plugin in OpenSCD.
 
 LNode types can only be dragged into function types.
 
@@ -74,8 +106,21 @@ LNode types can only be dragged into function types.
 
 ## Import function types and LNode types
 
-You can import function types and LNode types. For that, click on the **+** button at the top of the column or the **+** button in the toolbar. You can then import all functions or LNode types by clicking the button **"Import all"**.
+You can import bay types, equipment types, function types, and LNode types from a local SSD file. Click **IMPORT MENU** in the top-right toolbar and then click **Load from local** to open a file picker.
 
-Here you can decide if you want to import the types from your local system or, if available, from CosMO(S). In the next step you choose a SSD file where your new functions or LNode types should be imported. After selecting the file, the import selection opens.
+![Import menu with Load from local button](type-designer/import-a-local-file.png)
 
-By clicking on **⊕** you can import only that specific function or LNode type. After the import you can change the name by clicking on the name in the list — it creates and saves a new file.
+After selecting a SSD file, the import view opens. The header shows the name of the currently selected import file. Each column now displays the types found in that file above a divider, and your current types below it.
+
+![View of imported types ready to be selected](type-designer/view-of-the-imported-types.png)
+
+You can filter the import view using the **All / Add / Update** tabs:
+- **All** — shows every type from the import file.
+- **Add** — shows only types that do not yet exist in your SCD file.
+- **Update** — shows only types that already exist but differ from the import file version.
+
+To import a single type, click the download icon (⊙) next to it.
+
+![Import specific symbol (download icon)](type-designer/import-specific-symbold.png)
+
+To import all types in a column at once, click the **Import and update all** button at the bottom of the import section in that column.
