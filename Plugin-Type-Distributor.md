@@ -64,17 +64,9 @@ A panel lists every item that needs a decision. Use the **Select template** drop
 
 ---
 
-## Step 5 — Assign Functions to S-IEDs
+## Step 5 — Set Up S-IEDs
 
-Once a bay type has been applied, the right column shows all the equipment functions defined for that bay type. Drag any function card from the right column and drop it onto an access point in the **S-IEDs** column. The plugin links all the logical nodes of that function to the chosen access point automatically.
-
-<div align="center"><img src="type-distributor/finished-matching-also-able-to-open-matching-panel-again.png" width="900" alt="Finished state: S-IEDs column on the left and bay type with equipment functions on the right, Edit Matching button visible"></div>
-
-Already-assigned functions are greyed out so you cannot accidentally assign the same function twice.
-
----
-
-## Managing S-IEDs
+Before you can assign any functions you need at least one IED with an access point in the **S-IEDs** column.
 
 ### Creating a New IED and Access Point
 
@@ -111,3 +103,21 @@ Entries in the S-IEDs column can appear in different states depending on whether
 | State | Appearance | Meaning |
 |---|---|---|
 | **No access points** | Dashed border, dimmed text | The IED has no access points configured yet — use the Add button to create one |
+
+---
+
+## Step 6 — Assign Functions to S-IEDs
+
+With your IEDs and access points ready, the right column shows all the equipment functions defined for the applied bay type. Drag any function card from the right column and drop it onto an access point in the **S-IEDs** column. The plugin links all the logical nodes of that function to the chosen access point automatically.
+
+<div align="center"><img src="type-distributor/assigned-functions-and-lnodes.png" width="900" alt="Full three-column view: SLD on the left, S-IEDs in the centre showing IED1 AP1 with assigned functions and IED1 AP2 and IED3 still empty, Bay Type on the right with the Protection function expanded"></div>
+
+Already-assigned functions are greyed out so you cannot accidentally assign the same function twice.
+
+### Splitting LNodes Across Multiple IEDs / Access Points
+
+You are not limited to assigning an entire function to a single IED. Expand a function in the right column to reveal its individual logical nodes (LNodes), then drag each LNode separately to any access point — including access points on different IEDs.
+
+<div align="center"><img src="type-distributor/assign-lnodes-from-funcion-or-equipment-to-different-ieds.png" width="900" alt="S-IEDs column showing IED1 AP1 with PDIF 1 assigned and IED2 AP2 with PTOC 1 assigned, while the Protection function on the right shows both LNodes PDIF$12345 and PTOC$26842 greyed out"></div>
+
+In the example above, the **Protection** function's LNodes (`PDIF$12345`, `PTOC$26842`) have been split across two different IEDs — `PDIF 1` landed on **IED1 – Access Point AP1** and `PTOC 1` on **IED2 – Access Point AP2**. Both LNodes appear greyed out on the right, confirming they are fully assigned.
