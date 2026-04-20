@@ -142,7 +142,15 @@ Embeds a read-only rendering of the **Communication Explorer** diagram. Provides
 
 **Bay selection** — same as the Network Diagram block.
 
-**Message type rows** — define one or more filter rules. Each row has:
+**Further details** - toggles added details.
+
+| Toggle | Effect |
+|---|---|
+| **Show legend** | Show/hide the colour legend |
+| **Show list of bays** | Show/hide a list of selected bays |
+| **Show list of IEDs and IED details** | Show/hide a list of selected IED and their details |
+
+**Communication matrix** — define one or more filter rules. Each row has:
 
 | Field | Description |
 |---|---|
@@ -154,14 +162,6 @@ Embeds a read-only rendering of the **Communication Explorer** diagram. Provides
 Click **Add row** to add more rules, or the remove button to delete one. Click **IED Pattern Help** for the full pattern syntax.
 
 <div align="center"><img src="auto-doc/communication-modul.png" width="600" alt="Communication diagram block with bay selection, message type filter rows, display toggles, and rendered diagram"></div>
-
-**Display toggles:**
-
-| Toggle | Effect |
-|---|---|
-| **Show Legend** | Show/hide the colour legend |
-| **Show Bay List** | Show/hide the bay list panel |
-| **Show IED List** | Show/hide the IED list panel |
 
 ---
 
