@@ -21,12 +21,14 @@ The overview table shows each template's **name**, **description**, and **last-e
 - **Delete** — remove the template from the SCD.
 - **Download PDF (portrait)** — export the template as a PDF immediately from the list.
 
-At the top of the page there are two additional actions:
+At the top of the page there is an **Add template** button. Clicking it opens a menu with these options:
 
 | Action | Description |
 |---|---|
-| **New Template** | Opens the template creation view. |
-| **Import Template** | Opens a file selector. Select any SCD file — its `AUTO_DOC` templates are merged into the current SCD. |
+| **New** | Opens the template creation view. |
+| **Import from** | Opens a file selector. Select any SCD file — its `AUTO_DOC` templates are merged into the current SCD. |
+
+<div align="center"><img src="auto-doc/Add-template-options.png" width="420" alt="Add template menu with the options New and Import from"></div>
 
 > **Note:** If the current SCD is configured as a *master template*, importing is disabled.
 
