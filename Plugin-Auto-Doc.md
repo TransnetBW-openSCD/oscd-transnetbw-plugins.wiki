@@ -165,23 +165,6 @@ Click **Add row** to add more rules, or the remove button to delete one. Click *
 
 ---
 
-## PDF Export
-
-The export renders each block into an A4 PDF:
-
-| Block | PDF rendering |
-|---|---|
-| **Text** | Headings at scaled font sizes, inline bold/italic, lists, paragraph wrapping; placeholders resolved at export time |
-| **Image** | Base64 image inserted at the chosen scale |
-| **Signal List** | Exported as a separate Excel `.xlsx` file generated from live SCD data; the PDF includes a hint with the file name |
-| **Table** | Grid rendered as an auto-table; placeholders resolved at export time |
-| **Network Diagram** | Diagram rendered offscreen and captured as an image |
-| **Communication Diagram** | Diagram rendered offscreen; additionally writes colour-coded connection tables (GOOSE = green, MMS = blue, SV = red) |
-
-Page overflow is handled automatically — new pages are inserted whenever the remaining space is insufficient.
-
----
-
 ## Importing and Exporting Templates
 
 Templates can be shared between projects:
@@ -190,4 +173,4 @@ Templates can be shared between projects:
 2. Select the target SCD file.
 3. All `AUTO_DOC` templates found in that file are merged into the currently loaded SCD.
 
-To export a template for reuse, simply **Download PDF** or copy the SCD file which contains the template in its `<Private type="AUTO_DOC">` section.
+To export a template for reuse copy the SCD file which contains the template in its `<Private type="AUTO_DOC">` section.
