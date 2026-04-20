@@ -104,23 +104,16 @@ The signal list block automatically derives a table of IEC 61850 signal connecti
 **Configuration:**
 
 **Columns** — choose which SCD fields appear as columns in the output table. Drag rows to reorder them. For each column you can set:
-- *Column header label* — the title shown in the PDF table header.
+- *Column header label* — the title shown in the table header.
 - *Filter value* — restricts rows to those matching this value for the column.
-
-**Signal type** — filter signals by message type:
-
-| Signal Type | Description |
-|---|---|
-| **GOOSE** | Generic Object Oriented Substation Events |
-| **MMS / Report** | Manufacturing Message Specification reports |
-| **Sampled Values** | Sampled analogue values |
-| **Unknown** | Signals whose type could not be determined |
 
 Use the **Select All** checkbox to quickly include or exclude all signal types.
 
 <div align="center"><img src="auto-doc/signal-list.png" width="800" alt="Signal list block configuration with column selector and filter fields"></div>
 
-<div align="center"><img src="auto-doc/excel-output-signal-list.png" width="800" alt="Excel-style output of a signal list with IEC 61850 signal connection data"></div>
+When the template is exported, the Signal List block is written to a separate Excel `.xlsx` file.
+
+<div align="center"><img src="auto-doc/excel-output-signal-list.png" width="800" alt="Exported Signal List shown in an Excel spreadsheet with IEC 61850 signal connection data"></div>
 
 ### 4. Table
 
@@ -180,7 +173,7 @@ The export renders each block into an A4 PDF:
 |---|---|
 | **Text** | Headings at scaled font sizes, inline bold/italic, lists, paragraph wrapping; placeholders resolved at export time |
 | **Image** | Base64 image inserted at the chosen scale |
-| **Signal List** | Multi-column auto-table generated from live SCD data |
+| **Signal List** | Exported as a separate Excel `.xlsx` file generated from live SCD data; the PDF includes a hint with the file name |
 | **Table** | Grid rendered as an auto-table; placeholders resolved at export time |
 | **Network Diagram** | Diagram rendered offscreen and captured as an image |
 | **Communication Diagram** | Diagram rendered offscreen; additionally writes colour-coded connection tables (GOOSE = green, MMS = blue, SV = red) |
