@@ -2,7 +2,7 @@
 
 ## When do I need "IO Center" and what can I do?
 
-With the plugin IO Center you can map your physical inputs and outputs of your IED with logical nodes. It is based on the technical report IEC 61850-90-29.
+With the plugin IO Center you can map your physical inputs and outputs of your IED with logical nodes inside the SCD file. It is based on the technical report IEC 61850-90-29.
 
 ## Overview — Main Interface
 When opening the IO Center you will see:
@@ -12,23 +12,23 @@ When opening the IO Center you will see:
 
 ### Selection of IED
 
-With the IED selection you can select for which IED you want to do the linking of the logical ports. After selecting the IED you will see the data structure of the IED and the available LPs in the SCD file.
+With the IED selection you can select for which IED you want to do the linking of the data objects. After selecting the IED you will see the data structure of the IED and the available APs in the SCD file.
 
 <div align="center"><img src="io-center/1-selection.png" width="320" alt="IED selection dropdown"></div>
 
 ### Data Structure of IED
 
-Based on your selected IED, you see the data structure of it. Here you will choose the needed data object you want to link to a logical port. You can also use the search bar above to find the data object faster.
+Based on your selected IED, you see the data structure of it. Here you will choose the needed data object you want to link to a logical physical input or output. You can also use the search bar above to find the data object faster.
 
 <div align="center"><img src="io-center/2-data-structure.png" width="320" alt="Data structure of IED"></div>
 
 ### Connect Area
 
-In the middle is the "connect area". It is divided into three columns. After adding data objects, a logical conditioner and logical ports you will see them here in the related column. You also connect the elements here.
+In the middle is the "connect area". It is divided into three columns. After adding data objects, you will see dedicated columns for logical conditioners and logical physical ports. You may also connect the elements here.
 
 ![Connect area](io-center/3-connect-area.png)
 
-### Logical Physical Input/Output
+### Logical Physical Input/Output (LP)
 
 From the opened SCD file all available logical ports will be listed here. It is also possible to add new LPs if needed. With the filter pills you can sort your LPs into input or output, linked or unlinked LPs. You can also use the search bar above to find the LP you need faster.
 

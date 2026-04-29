@@ -2,7 +2,7 @@
 
 ## When do I need "Auto Doc" and what can I do?
 
-The Auto Doc plugin lets you create, build, and export structured **documentation templates** for your IEC 61850 SCD project directly inside OpenSCD. You compose a template from typed content blocks — rich text, images, signal lists, static tables, network diagrams, and communication diagrams — and then export the finished document as a PDF (portrait or landscape A4).
+The Auto Doc plugin lets you create, build, and export structured **documentation templates** from your IEC 61850 project directly inside OpenSCD. You compose a template from typed content blocks — rich text, images, signal lists, static tables, network diagrams, and communication diagrams — and then export the finished document as a PDF.
 
 Templates and all their content are saved inside the SCD file itself (under a `<Private type="AUTO_DOC">` section), so the documentation travels with the project file.
 
@@ -19,9 +19,9 @@ The overview table shows each template's **name**, **description**, and **last-e
 - **Edit** — open the template in the builder.
 - **Duplicate** — create a copy of the template.
 - **Delete** — remove the template from the SCD.
-- **Download PDF (portrait)** — export the template as a PDF immediately from the list.
+- **Generate Document** — generate the documents (PDF and Excel) according to defined template from the SCD.
 
-At the top of the page there is an **Add template** button. Clicking it opens a menu with these options:
+At the top of the page there is an **Add template** button that opens a menu with these options:
 
 | Action | Description |
 |---|---|
@@ -36,22 +36,22 @@ At the top of the page there is an **Add template** button. Clicking it opens a 
 
 ## Template Creation and Editing
 
-After clicking **New Template** or opening an existing one you enter the template editor. At the top you can edit the template **title** and **description** (click the heading area — changes are auto-saved when you click outside).
+After clicking **Add Template,** by creating a new template or opening an existing one you enter the template editor. At the top you can edit the template **title** and **description** (click the heading area — changes are auto-saved when you click outside).
 
-The main area is the **Template Builder** — a vertical canvas of content blocks. Use the toolbar at the bottom of the canvas to add a new block. Available block types:
+The main area is the **Template Builder** — a vertical canvas of content blocks. Use **+Add Element** to add a new block. Available block types:
 
 | Block Type | Description |
 |---|---|
 | **Text** | Rich text with headings, formatting, and XPath placeholders |
-| **Image** | Uploaded image with size control |
-| **Signal List** | Auto-generated IEC 61850 signal connection table |
+| **Image** | Upload image with size control |
+| **Signal List** | Auto-generated IEC 61850 signal list |
 | **Table** | Static configurable table with optional XPath placeholders |
-| **Network Diagram** | Embedded network explorer diagram |
-| **Communication Diagram** | Embedded communication explorer diagram |
+| **Network** | Embedded network explorer diagram |
+| **Communication** | Embedded communication explorer diagram |
 
 Each block has **Move Up**, **Move Down**, **Duplicate**, and **Delete** controls in its wrapper.
 
-To export the finished template click the **PDF button** in the top-right corner. A menu lets you choose **Portrait** or **Landscape** orientation.
+To generate documents from the defined template, click the **Generate Documents** in the top-right corner. A menu lets you choose **Portrait** or **Landscape** orientation.
 
 <div align="center"><img src="auto-doc/when-having-a-template-open.png" width="800" alt="Template editor with a text block open and ADD ELEMENT toolbar at the bottom"></div>
 
@@ -99,7 +99,7 @@ A thumbnail preview is shown in the editor. The image is stored as base64 data i
 
 ### 3. Signal List
 
-The signal list block automatically derives a table of IEC 61850 signal connections from the loaded SCD by walking the IED → AccessPoint → LDevice → LN → ExtRef → source DataSet hierarchy.
+The signal list block automatically derives a table of IEC 61850 signals from the loaded SCD by searching through the IED → AccessPoint → LDevice → LN → ExtRef → source DataSet hierarchy.
 
 **Configuration:**
 
@@ -111,7 +111,7 @@ Use the **Select All** checkbox to quickly include or exclude all signal types.
 
 <div align="center"><img src="auto-doc/signal-list.png" width="800" alt="Signal list block configuration with column selector and filter fields"></div>
 
-When the template is exported, the Signal List block is written to a separate Excel `.xlsx` file.
+When the documents are generated, the Signal List is provided as a separate Excel `.xlsx` file.
 
 <div align="center"><img src="auto-doc/excel-output-signal-list.png" width="800" alt="Exported Signal List shown in an Excel spreadsheet with IEC 61850 signal connection data"></div>
 
@@ -119,11 +119,11 @@ When the template is exported, the Signal List block is written to a separate Ex
 
 A static grid table. The number of columns (1–8) is chosen when the block is created. Rows are fixed at 2 (header + data row).
 
-Click any cell to edit its content. Cells support the same **XPath placeholders** as the Text block — use **Insert Placeholder** and **Placeholder Help** in the toolbar.
+Click on any cell to edit its content. Cells support the same **XPath placeholders** as the Text block — use **Insert Placeholder** and **Placeholder Help** in the toolbar.
 
 <div align="center"><img src="auto-doc/table-modul.png" width="800" alt="Table block with placeholder and help buttons, showing a 4-column table with header and data row"></div>
 
-### 5. Network Diagram
+### 5. Network
 
 Embeds a read-only rendering of the **Network Explorer** diagram for the loaded SCD.
 
@@ -136,7 +136,7 @@ Embeds a read-only rendering of the **Network Explorer** diagram for the loaded 
 
 <div align="center"><img src="auto-doc/network-modul.png" width="600" alt="Network diagram block showing bay selection and a rendered network diagram"></div>
 
-### 6. Communication Diagram
+### 6. Communication
 
 Embeds a read-only rendering of the **Communication Explorer** diagram. Provides detailed configuration for which IEDs and message types are shown.
 
@@ -167,10 +167,10 @@ Click **Add row** to add more rules, or the remove button to delete one. Click *
 
 ## Importing and Exporting Templates
 
-Templates can be shared between projects:
+Templates can be reused across multiple projects by exporting/importing them from SCD files:
 
-1. In the **Template Overview**, click **Import Template**.
-2. Select the target SCD file.
-3. All `AUTO_DOC` templates found in that file are merged into the currently loaded SCD.
+To make a template available for use in another project, copy the SCD file that contains the relevant template definition. Then,
 
-To export a template for reuse copy the SCD file which contains the template in its `<Private type="AUTO_DOC">` section.
+1. In the **Template Overview**, select **Import Template**.
+2. Choose the target **SCD file**.
+3. All templates defined under the `<Private type="AUTO_DOC">` section of the selected file are automatically merged into the currently loaded SCD.

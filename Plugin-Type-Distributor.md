@@ -2,9 +2,9 @@
 
 ## When do I need "Type Distributor" and what can I do?
 
-The Type Distributor plugin lets you apply standardised bay templates from an SSD file to the bays in your SCD project. Once a bay type is applied, you can assign the resulting functions to S-IEDs so that every logical node ends up correctly linked to the right device.
+The Type Distributor plugin lets you apply standardised bay templates from an SSD file to the bays in your SCD project. Once a bay type is applied, you can assign the resulting functions to specification IEDs (S-IEDs) so that every logical node ends up correctly linked to the right device.
 
-A typical use case: your project defines a "Reactor Bay" template with a specific set of equipment and protection functions. Instead of configuring each bay individually, you import the template once and apply it to as many bays as needed — the plugin handles all the wiring in the background.
+A typical use case: your project defines a "Reactor Bay" template with a specific set of equipment and functions. Instead of configuring each bay individually, you import the template once and apply it to as many bays as needed — the plugin handles all the assignments in the background.
 
 ---
 
@@ -17,7 +17,7 @@ When you open the Type Distributor you will see a three-column layout:
 | Column | Purpose |
 |---|---|
 | **SLD** | Single Line Diagram — reserved for a future graphical view of the substation |
-| **S-IEDs** | Lists the intelligent electronic devices (IEDs) in your project and their access points |
+| **S-IEDs** | Lists the specification intelligent electronic devices in your project and their access points |
 | **Bay Type** | Shows the available bay types from the imported SSD file and the equipment functions within a selected bay type |
 
 In the top-right corner you will find the **Select a bay** dropdown and the **Import SSD File** button — these are the two controls you need to start working.
@@ -30,7 +30,7 @@ Click the **Import SSD File** button in the top-right corner and select your SSD
 
 <div align="center"><img src="type-distributor/import.png" width="500" alt="Select a bay dropdown and Import SSD File button in the toolbar"></div>
 
-> Bay templates are created with the Type Designer plugin.
+* Bay templates are previously created with the Type Designer plugin.
 
 ---
 
@@ -60,7 +60,7 @@ Sometimes a bay type contains multiple pieces of equipment of the same kind — 
 
 A panel lists every item that needs a decision. Use the **Select template** dropdown next to each equipment name to pick the correct template. Once every item has been assigned, the **Apply** button becomes active and you can proceed.
 
-> **Tip:** After applying a bay type you can reopen the matching panel by clicking **Edit Matching** in the Bay Type column. This is currently only possible before the first lnode assignment.
+> **Tip:** After applying a bay type you can reopen the matching panel by clicking **Edit Matching** in the Bay Type column. This is currently only possible before the first Lnode assignment.
 
 ---
 
@@ -112,7 +112,7 @@ With your IEDs and access points ready, the right column shows all the equipment
 
 <div align="center"><img src="type-distributor/assigned-functions-and-lnodes.png" width="900" alt="Full three-column view: SLD on the left, S-IEDs in the centre showing IED1 AP1 with assigned functions and IED1 AP2 and IED3 still empty, Bay Type on the right with the Protection function expanded"></div>
 
-Already-assigned functions are greyed out so you cannot accidentally assign the same function twice.
+* Already-assigned functions are greyed out so you cannot accidentally assign the same function twice.
 
 ### Splitting LNodes Across Multiple IEDs / Access Points
 
