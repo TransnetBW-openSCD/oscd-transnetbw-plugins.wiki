@@ -84,7 +84,7 @@ After clicking **"Add"**, all new LCs appear in the **Logical Conditioners** col
 
 You can remove an LC by clicking the **×** button on its card in the column. Please be aware that deleting an LC removes all its connections and it will need to be added again.
 
-### Adding a Logical Port (LP)
+### Adding a Logical Physicals (LP)
 
 On the right side, switch to the **Physical** tab in the Logical selector. Existing LPs from the SCD file are listed there, grouped by type (LPDO, LPDI, LPAI, LPAO). Use the **All / Linked / Unlinked** filter to narrow the list and the search bar to find a specific LP quickly. Click on an LP to add it to the **Logical Physicals** column.
 
@@ -111,7 +111,7 @@ You can remove an LP by clicking the **×** button on its card in the column.
 
 When all elements (DO, LC, LP) have been added to the connect area, draw a connection by clicking and dragging from the **output port** (right dot •) of one card to the **input port** (left dot •) of the next card. A green line indicates a successful connection.
 
-The example below shows a complete chain: **Loc** (Data Object) → **LCBI-1** (Logical Conditioner) → **LPDI-1** (Logical Physical).
+The example below shows a complete chain: **Loc** (Data Object) → **LCBI-1** (Logical Conditioner Binary Input) → **LPDI-1** (Logical Physical Digital Input).
 
 ![Connected elements — create link](io-center/create-link.png)
 
